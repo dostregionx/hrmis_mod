@@ -174,7 +174,7 @@ class ReportOB_rpt_model extends CI_Model {
 					"C"
 				);
 				
-				$this->fpdf->Cell(110, 5,strtoupper($reqdetails['positionDesc']), 0, 0, "C"); 
+				$this->fpdf->Cell(110, 5,strtoupper($reqdetails['positionDesc'] ?? ''), 0, 0, "C"); 
 
 				$this->fpdf->Ln(5);
 				$this->fpdf->SetFont('Arial', "", 10);		
