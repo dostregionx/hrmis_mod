@@ -155,12 +155,12 @@ class ReportLeave_rpt_model extends CI_Model {
 		$this->fpdf->Cell(20,6,'4. POSITION',"T",0,"L");
 
         $this->fpdf->SetFont('Arial', "BU", 8);	
-        $this->fpdf->Cell(62,6,strtoupper($leaveDetails['positionDesc']),"T",0,"C");
+        $this->fpdf->Cell(62,6,strtoupper($leaveDetails['positionDesc'] ?? ''),"T",0,"C");
         $this->fpdf->SetFont('Arial', "", 8.5);	
         $this->fpdf->Cell(15,6,'5. SALARY',"T",0,"L");
 
         $this->fpdf->SetFont('Arial', "BU", 8.5);	
-        $this->fpdf->Cell(30,6,"P ".number_format($leaveDetails['actualSalary'],2,'.',','),"TR",0,"C");
+        $this->fpdf->Cell(30,6,isset($leaveDetails['actualSalary']) ? "P ".number_format($leaveDetails['actualSalary'],2,'.',',') : '',"TR",0,"C");
 
         $this->fpdf->Ln(6);
         $this->fpdf->SetFont('Arial', "B", 12);	
